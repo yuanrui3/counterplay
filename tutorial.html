@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121213">
+  <title>Counterplay · How to play</title>
+  <style>
+    :root{color-scheme:dark;--ink:#fff7e9;--faint:#c3beb6;--line:#ffffff22;--gold:#f8c689;--green:#bde996}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 16% -22%,#412b20,transparent 53%),#111213;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    main{width:min(94%,1200px);margin:0 auto;padding-bottom:32px}
+    header,.links,.mark,.sectionhead,button{display:flex;align-items:center}
+    header,.sectionhead{justify-content:space-between}
+    header{min-height:74px;border-bottom:1px solid var(--line);gap:8px}
+    a{text-decoration:none;color:inherit}
+    .mark{gap:10px;font-size:19px;letter-spacing:-.6px;font-weight:650}
+    .mark svg{width:33px;color:var(--gold)}
+    .links{gap:8px}
+    .links a{display:inline-block;padding:8px 14px;font-size:14px;font-weight:550;border-radius:8px;border:1px solid var(--line)}
+    .links a:first-child{color:var(--gold)}
+    .links a:last-child{color:var(--green)}
+    h1{margin:24px 0 18px;font:400 clamp(32px,4.2vw,52px)/1.12 Georgia,serif;letter-spacing:-.04em}
+    .kicker,small,button span{font:12px/1.4 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+    .kicker{letter-spacing:.09em;color:var(--faint);text-transform:uppercase}
+    section{display:grid;grid-template-columns:minmax(0,1fr) 244px;gap:22px;align-items:start}
+    video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#080809;outline:1px solid #ffffff0e}
+    nav{background:#19191a;border:1px solid var(--line);border-radius:12px;padding:5px}
+    button{width:100%;background:none;font:inherit;cursor:pointer;gap:16px;padding:15px 13px;border:1px solid transparent;border-radius:8px;text-align:left;color:var(--ink);line-height:1.35}
+    button span{color:var(--accent,var(--gold))}
+    button:nth-child(n+5){--accent:var(--green)}
+    button[aria-current=true]{border-color:var(--accent,var(--gold));background:#ffffff09;color:var(--accent,var(--gold))}
+    a:hover,button:hover{background:#ffffff0a}a:focus-visible,button:focus-visible{outline:2px solid white}
+    p{color:var(--faint);font-size:14px;max-width:76ch}
+    p a{text-decoration:underline;text-underline-offset:4px}
+    @media(max-width:890px){section{grid-template-columns:1fr;gap:16px}nav{display:grid;grid-template-columns:1fr 1fr}button{padding:10px 6px;gap:9px;font-size:14px}}
+    @media(max-width:530px){.mark{font-size:0;gap:0}.links a{font-size:13px;padding:8px 10px}header{min-height:60px}.kicker{font-size:11px}button{font-size:13px;gap:6px}button span{font-size:11px}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="mark" href="./index.html" aria-label="Counterplay"><svg viewBox="0 0 38 34" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M20 3a14 14 0 1 0 0 28"/><path d="M35 17A10 10 0 1 0 25 27"/><circle cx="25" cy="17" r="3.2" fill="currentColor" stroke="none"/></svg>Counterplay</a>
+    <div class="links"><a href="./index.html#court">Play Acting</a><a href="./index.html#football">Play Football</a></div>
+  </header>
+  <div class="sectionhead"><h1>How to play</h1><span class="kicker">Both games · 1:37</span></div>
+  <section>
+    <video id="lesson" src="./tutorial.mp4" controls playsinline preload="metadata" poster="./poster.jpg" aria-label="How to play Counterplay">
+      <track kind="captions" src="tutorial.vtt" label="English" srclang="en">
+      <a href="tutorial.mp4">Watch the tutorial</a>
+    </video>
+    <nav aria-label="Video chapters">
+      <button data-start="0" aria-current="true"><span>0:00</span>Overview</button>
+      <button data-start="3.5"><span>0:04</span>Win the jury</button>
+      <button data-start="16.25"><span>0:16</span>Interruptions</button>
+      <button data-start="49.5"><span>0:50</span>Decisions</button>
+      <button data-start="57.75"><span>0:58</span>Play football</button>
+      <button data-start="85"><span>1:25</span>Take the shot</button>
+    </nav>
+  </section>
+  <p>Arthur’s improvised replies use a synthetic imitation of Al Pacino’s voice. The excerpt from <em>…And Justice for All</em> uses the original film audio.</p>
+  <p><a href="tutorial.mp4" download>Download the video</a> &nbsp; · &nbsp; <a href="tutorial.vtt" download>English captions</a></p>
+</main>
+<script>
+const movie=document.getElementById('lesson')
+const chapters=Array.from(document.querySelectorAll('[data-start]'))
+function mark(){
+  const active=chapters.filter(b=>Number(b.dataset.start)<=movie.currentTime).pop()
+  for(const button of chapters)button.setAttribute('aria-current',String(active===button))
+}
+for(const b of chapters)b.onclick=()=>{
+  movie.currentTime=Number(b.dataset.start)
+  movie.play().catch(()=>movie.focus())
+  mark()
+}
+movie.addEventListener('timeupdate',mark)
+</script>
+</body>
+</html>
