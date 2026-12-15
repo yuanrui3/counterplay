@@ -2,7 +2,9 @@
 
 [Play Acting](https://yuanrui3.github.io/counterplay/#court) · [Play Football](https://yuanrui3.github.io/counterplay/#football) · [Watch the 97-second tutorial](https://yuanrui3.github.io/counterplay/tutorial.html)
 
-Two interactive 3D performances in one browser game. Play with the on-screen controls or a keyboard. No account or installation required.
+**Interview Live** brings both interactive 3D games to the LHM++ renderer. The first load transfers about 78 MB. Play with the on-screen controls or a keyboard. No account or installation required.
+
+For a close-up, choose **Acting → View → Face** or **Football → 3D orbit → Face**. Press **H** or use the model button to switch between Hybrid and Studio at the same pose. The tutorial shows the earlier Ensemble release. The gameplay controls still apply.
 
 ![Counterplay tutorial cover](poster.jpg)
 
@@ -21,7 +23,7 @@ Choose **Play challenge** and then **Start run**. Watch the white marker and tap
 
 ## Run or edit the game
 
-The Ensemble player in `index.html` includes the JavaScript source, styles, 3D assets and game audio. Download the HTML file and open it locally to play offline. Keep the tutorial files next to it to watch the optional lesson. Serve the folder over HTTP for browser captions.
+The Interview Live player in `index.html` includes the JavaScript source, styles, WebAssembly renderer, 3D assets and game audio. Download the HTML file and open it locally to play offline. Keep the tutorial files next to it to watch the optional lesson. Serve the folder over HTTP for browser captions.
 
 To work on smaller files, run these commands in the repository root with Python 3.
 
@@ -32,9 +34,11 @@ python3 edit.py split
 python3 edit.py build
 ```
 
-The build repacks the edited layout and eight scripts into `index.html`. The generated edit folder stays out of Git. Commit the rebuilt HTML. GitHub Pages serves the repository root on the default branch. The tutorial can be replaced without rebuilding either game.
+The build repacks the edited layout and ten scripts into `index.html`. The generated edit folder stays out of Git. Commit the rebuilt HTML. GitHub Pages serves the repository root on the default branch. The tutorial can be replaced without rebuilding either game.
 
 ## Credits and media
+
+The two leads use [Local 3D Studio](https://github.com/yuanrui3/local-3d-studio) reconstructions with editable facial control meshes. The football face uses measurements from match footage and a [Vanity Fair interview](https://www.vanityfair.com/video/watch/vf-bespoke-kylian-mbappe-cover-video). The interview video and audio are excluded from the game.
 
 This is an independent interactive study. The courtroom contains a film excerpt with original audio from *…And Justice for All* (1979), source-derived imagery and separately labeled synthetic lines. The football game depicts Kylian Mbappé and uses match and training references, including crowd and boot sounds. The tutorial distinguishes film audio from fictional AI replies.
 
