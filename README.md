@@ -2,7 +2,9 @@
 
 [Play Acting](https://yuanrui3.github.io/counterplay/#court) · [Play Football](https://yuanrui3.github.io/counterplay/#football) · [Watch the 97-second tutorial](https://yuanrui3.github.io/counterplay/tutorial.html)
 
-**Cadence Live** adds more variation to the courtroom replies and the striker’s reactions. Watch Arthur check the jury during a pause, or watch the striker look for the ball as the passer waits. The first load transfers about 78 MB. Play with the on-screen controls or a keyboard. No account or installation required.
+**Impulse checkpoint** keeps the LHM++ player and updates facial motion during the run, shot and courtroom speech. The striker tracks the ball and keeper, and the speaker’s eyelids and lips follow the performance. Leg reach corrections no longer drive the striker’s cheek motion. Press **I** in Hybrid mode to compare soft tissue on and off.
+
+This branch is a playable checkpoint. [Download the checkpoint HTML](https://raw.githubusercontent.com/yuanrui3/counterplay/codex/impulse-checkpoint/index.html) and open the saved file locally. The play links above open the main release. The first download is about 79 MB.
 
 For a close-up, choose **Acting → View → Face** or **Football → 3D orbit → Face**. Press **E** or select **Reactions** (the eye icon on small screens) to cycle between Natural, Expressive and Original. Press **H** or use the model button to switch between Hybrid and Studio at the same pose. The tutorial shows the earlier Ensemble release. The gameplay controls still apply.
 
@@ -23,7 +25,7 @@ Choose **Play challenge** and then **Start run**. Watch the white marker and tap
 
 ## Run or edit the game
 
-The Cadence Live player in `index.html` includes the JavaScript source, styles, WebAssembly renderer, 3D assets and game audio. Download the HTML file and open it locally to play offline. Keep the tutorial files next to it to watch the optional lesson. Serve the folder over HTTP for browser captions.
+The Impulse player in `index.html` includes the JavaScript source, styles, WebAssembly renderer, 3D assets and game audio. Download the HTML file and open it locally to play offline. Keep the tutorial files next to it to watch the optional lesson. Serve the folder over HTTP for browser captions.
 
 To work on smaller files, run these commands in the repository root with Python 3.
 
