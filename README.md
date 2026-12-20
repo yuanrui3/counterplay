@@ -2,9 +2,11 @@
 
 [Play Acting](https://yuanrui3.github.io/counterplay/#court) · [Play Football](https://yuanrui3.github.io/counterplay/#football) · [Watch the 97-second tutorial](https://yuanrui3.github.io/counterplay/tutorial.html)
 
-**Impulse checkpoint** keeps the LHM++ player and updates facial motion during the run, shot and courtroom speech. The striker tracks the ball and keeper, and the speaker’s eyelids and lips follow the performance. Leg reach corrections no longer drive the striker’s cheek motion. Press **I** in Hybrid mode to compare soft tissue on and off.
+**Planes checkpoint** builds on [Impulse](https://github.com/yuanrui3/counterplay/tree/codex/impulse-checkpoint) with revised LHM++ faces for both games. It adjusts the eyes, nose, cheeks, jaw and lip corners, adds individual brow hairs and changes skin and hair shading. The football player also has better coverage inside the mouth during wide turns.
 
-This branch is a playable checkpoint. [Download the checkpoint HTML](https://raw.githubusercontent.com/yuanrui3/counterplay/codex/impulse-checkpoint/index.html) and open the saved file locally. The play links above open the main release. The first download is about 79 MB.
+This is an experimental build. In three reference views per character, the estimated mouth widths were closer to the footage, while eyelid opening was less accurate. These measurements depend on expression, lighting and camera angle. The game keeps Impulse's movement, reaction timing and controls. Press **I** in Hybrid mode to compare soft tissue on and off.
+
+This branch is a playable checkpoint. [Download the checkpoint HTML](https://raw.githubusercontent.com/yuanrui3/counterplay/codex/planes-checkpoint/index.html) and open the saved file locally. The play links above open the main release. The first download is about 79 MB.
 
 For a close-up, choose **Acting → View → Face** or **Football → 3D orbit → Face**. Press **E** or select **Reactions** (the eye icon on small screens) to cycle between Natural, Expressive and Original. Press **H** or use the model button to switch between Hybrid and Studio at the same pose. The tutorial shows the earlier Ensemble release. The gameplay controls still apply.
 
@@ -25,7 +27,7 @@ Choose **Play challenge** and then **Start run**. Watch the white marker and tap
 
 ## Run or edit the game
 
-The Impulse player in `index.html` includes the JavaScript source, styles, WebAssembly renderer, 3D assets and game audio. Download the HTML file and open it locally to play offline. Keep the tutorial files next to it to watch the optional lesson. Serve the folder over HTTP for browser captions.
+The Planes player in `index.html` includes the JavaScript source, styles, WebAssembly renderer, 3D assets and game audio. Download the HTML file and open it locally to play offline. Keep the tutorial files next to it to watch the optional lesson. Serve the folder over HTTP for browser captions.
 
 To work on smaller files, run these commands in the repository root with Python 3.
 
@@ -39,6 +41,8 @@ python3 edit.py build
 The build repacks the edited layout and ten scripts into `index.html`. The generated edit folder stays out of Git. Commit the rebuilt HTML. GitHub Pages serves the repository root on the default branch. The tutorial can be replaced without rebuilding either game.
 
 ## Credits and media
+
+The portrait changes draw on [Seung Hyuck Kang’s anatomical studies](https://gamesartist.co.uk/mbappe/) and [Jay Howse’s approach to sculpting and hair](https://jay_howse.artstation.com/projects/0nd01e). Both artists’ models and textures remain separate from this project.
 
 The two leads use [Local 3D Studio](https://github.com/yuanrui3/local-3d-studio) reconstructions with editable facial control meshes. The football face uses measurements from match footage and a [Vanity Fair interview](https://www.vanityfair.com/video/watch/vf-bespoke-kylian-mbappe-cover-video). The interview video and audio are excluded from the game.
 
